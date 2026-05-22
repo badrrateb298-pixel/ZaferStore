@@ -1,0 +1,76 @@
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self' ws://127.0.0.1:* https://zafer-backend-production.up.railway.app;">
+
+<section class="wishlist-section">
+    <h2 class="section-title">قائمة أمنياتي <i class="fa-solid fa-heart"></i></h2>
+    
+    <div id="wishlist-container" class="products-container" style="min-height: 200px; padding: 20px;">
+        <p class="empty-msg">قائمة الأمنيات فارغة حالياً.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <button onclick="sendOrderToWhatsApp()" style="background: #25d366; color: white; border: none; padding: 15px 30px; border-radius: 50px; cursor: pointer; font-size: 18px; font-weight: bold; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+            <i class="fa-brands fa-whatsapp"></i> إرسال الطلب عبر واتساب
+        </button>
+    </div>
+
+    <script>
+        function loadWishlist() {
+            // الآن الـ ID مطابق للـ HTML
+            const container = document.getElementById('wishlist-container');
+            const wishlist = JSON.parse(localStorage.getItem('zafer_wishlist')) || [];
+
+            if (wishlist.length === 0) {
+                container.innerHTML = '<h3 style="color:white; text-align:center; margin-top:50px;">السلة فارغة حالياً.. اطلب الان منورتش ف وشي لسه 😉</h3>';
+                return;
+            }
+
+            container.innerHTML = wishlist.map((item, index) => `
+                <div class="wishlist-item" style="display:flex; justify-content:space-between; align-items:center; background:#1a1a1a; padding:15px; margin-bottom:15px; border-radius:12px; border: 1px solid #333;">
+                    <img src="${item.image}" style="width:80px; height:80px; object-fit:cover; border-radius:8px; border: 1px solid #444;">
+                    <div style="flex:1; margin-right:20px; text-align:right;">
+                        <h4 style="color:white; margin:0; font-size:18px;">${item.name}</h4>
+                        <p style="color:#d4af37; margin:8px 0; font-weight:bold;">${item.price} EGP</p>
+                    </div>
+                    <button onclick="removeFromWishlist(${index})" style="background:#ff4d4d; color:white; border:none; padding:8px 15px; border-radius:8px; cursor:pointer; transition: 0.3s;">
+                        <i class="fa-solid fa-trash"></i> حذف
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeFromWishlist(index) {
+            let wishlist = JSON.parse(localStorage.getItem('zafer_wishlist'));
+            wishlist.splice(index, 1);
+            localStorage.setItem('zafer_wishlist', JSON.stringify(wishlist));
+            loadWishlist(); // إعادة تحميل القائمة بعد الحذف
+        }
+
+        function sendOrderToWhatsApp() {
+            const wishlist = JSON.parse(localStorage.getItem('zafer_wishlist')) || [];
+            if (wishlist.length === 0) {
+                alert('السلة فارغة! ضيف منتجات الأول يا هندسة.');
+                return;
+            }
+
+            let message = "أهلاً ZAFER STORE، أريد طلب المنتجات التالية:\n\n";
+            let total = 0;
+
+            wishlist.forEach((item, i) => {
+                message += `${i + 1}- ${item.name} (${item.price} EGP)\n`;
+                total += Number(item.price);
+            });
+
+            message += `\nإجمالي الحساب: ${total} EGP`;
+            
+            // استبدل الرقم ده برقمك الحقيقي
+            const myNumber = "201555444497"; 
+            const whatsappUrl = `https://wa.me/${myNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl);
+        }
+
+        // تشغيل الدالة عند تحميل الصفحة
+        window.onload = function() {
+            loadWishlist();
+        };
+    </script>
+</section>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.googleapis.com https://www.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.gstatic.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:* https://*.firebaseio.com wss://*.firebaseio.com https://*.googleapis.com https://www.gstatic.com;">
+    
+    <title>ZAFER STORE | عالم الأناقة</title>
+</head>
+<body>
+<header>
+    <h2><a href="#" class="logo">ZAFER</a></h2>
+    <ul>
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="shop.html">المنتجات</a></li>
+        <li><a href="wishlist.html"><i class="fas fa-shopping-cart"></i> السلة</a></li>
+    </ul>
+</header>
+
+<section class="main">
+    <div id="luxury-bg"></div>
+    <h2 class="zafer">ZAFER<br><span>COLLECTION</span></h2>
+
+    <img src="interface/6046299825550069881.jpg" id="watch">
+    <img src="interface/6046299825550069923.jpg" id="ring">
+    <img src="interface/6046299825550069921.jpg" id="necklace">
+    <img src="interface/6046299825550069922.jpg" id="bracelet">
+</section>
+
+<div class="content">
+    <h2>تشكيلة الموسم الجديد</h2>
+    <p>اكتشف أرقى الساعات والإكسسوارات المصممة خصيصاً لتناسب ذوقك الرفيع.</p>
+    
+    <div class="social-icons">
+       <a href="https://wa.me/201555444497" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+       <a href="https://www.instagram.com/zafer_store1?igsh=MTV2cTRkZXNpcnJlZg%3D%3D&utm_source=qr" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</div>
+
+<script src="main.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDRniDu6KRRtZOwDtLjuPnsPi3Aa-v4HbU",
+    authDomain: "zafer-store-counter.firebaseapp.com",
+    // الرابط ده لازم يكون هو اللي في صفحة Realtime Database بالظبط
+    databaseURL: "https://zafer-store-counter-default-rtdb.firebaseio.com/", 
+    projectId: "zafer-store-counter",
+    storageBucket: "zafer-store-counter.firebasestorage.app",
+    messagingSenderId: "449391051721",
+    appId: "1:449391051721:web:47cb126a53828f66079e18"
+  };
+  
+  // تشغيل Firebase بأمان
+  if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+  } else {
+      firebase.app(); 
+  }
+  
+  const database = firebase.database();
+
+  // لو دي صفحة الاندكس (index.html) زود السطر ده:
+  database.ref('total_visitors').transaction(function(current_value) {
+    return (current_value || 0) + 1;
+  });
+
+  // لو دي صفحة الداشبورد (zafer-73.html) تأكد إن الكود اللي بيعرض الرقم موجود (on value)
+</script>
+</body>
+</html>

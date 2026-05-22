@@ -1,0 +1,179 @@
+/* الأكواد القديمة كما هي */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(#1a1a1a, #000);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 100px;
+    z-index: 10000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 30px;
+    color: #d4af37;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+header ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+header ul li a {
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+header ul li a:hover, .active {
+    background: #d4af37;
+    color: #1a1a1a;
+}
+
+/* القسم الرئيسي والأنيميشن */
+.main {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.zafer {
+    position: absolute;
+    color: #fff;
+    font-size: 8vw;
+    text-align: center;
+    z-index: 1;
+}
+
+.main img {
+    position: absolute;
+    z-index: 2;
+    transition: 0.1s linear;
+}
+
+#watch { width: 300px; left: 10%; bottom: 20%; }
+#ring { width: 150px; right: 15%; top: 20%; }
+#necklace { width: 350px; right: 5%; bottom: 10%; }
+#bracelet { width: 200px; left: 20%; top: 15%; }
+
+.content {
+    background: #1a1a1a;
+    padding: 100px;
+    color: #fff;
+    text-align: center;
+    position: relative;
+}
+
+/* التعديلات الجديدة: أيقونات التواصل */
+.social-icons {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.social-icons a {
+    color: #d4af37;
+    font-size: 35px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+    color: #fff;
+}
+
+/* تنسيق علامة الـ Love للمنتجات */
+.wishlist-heart {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.wishlist-heart.active {
+    color: #ff0000;
+}
+
+/* تنسيق صفحة الأقسام */
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 120px 50px;
+}
+
+.category-card {
+    background: #252525;
+    border: 1px solid #d4af37;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+}
+/* تنسيق عرض المنتجات المضافة */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 50px;
+}
+
+.product-card {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.product-card:hover {
+    border-color: #d4af37;
+    transform: translateY(-10px);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 8px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    color: #fff;
+    margin: 15px 0 10px;
+}
+
+.product-card span {
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
